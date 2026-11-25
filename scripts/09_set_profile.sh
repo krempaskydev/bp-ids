@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Prepne Suricatu medzi profilmi pravidiel pre porovnanie "pred/po ladeni"
 # (kap. 5.3):
-#   before = rules/local.rules (povodne 2 vlastne pravidla), bez suppress
-#   after  = rules/tuned/local.rules (3 pravidla) + rules/tuned/threshold.config
+#   before = rules/local.rules (4 vlastne pravidla), bez suppress
+#   after  = rules/tuned/local.rules (5 pravidiel) + rules/tuned/threshold.config
 #
 # Pouzitie: ./09_set_profile.sh before|after
 # ET-open sada (suricata.rules) sa NEMENI - medzi behmi nespustaj

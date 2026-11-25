@@ -6,6 +6,9 @@
 #     z beznej FTP/SSH prevadzky; rychle utoky maju stovky az tisice SYN)
 #   - sid 9000003 (NOVE): detekcia pomaleho skenovania (evazia casom)
 #   - potlacenie hlucnych informacnych ET signatur: threshold.config
+# Pravidla 9000004 (SSH brute-force) a 9000005 (SYN flood) su sucastou
+# navrhu (kap. 3.4) v oboch profiloch bez zmeny - zdovodnenie prahov je
+# v rules/local.rules. Porovnanie pred/po tak meria iba vplyv ladenia.
 
 # 1) Politikove pravidlo - bez zmeny
 alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL POLICY External access to DVWA vulnerable test endpoint"; flow:established,to_server; http.uri; content:"/vulnerabilities/"; startswith; classtype:policy-violation; sid:9000001; rev:1;)
@@ -24,3 +27,9 @@ alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL POLICY Fast repeated TC
 #    (napr. nmap -T0) by prah 10/120 s opat obisiel; dlhsie okna uz
 #    vyzaduju behavioralnu/anomalnu detekciu mimo signatur.
 alert tcp $EXTERNAL_NET any -> $HOME_NET ![21,22,53,80,30000:30010] (msg:"LOCAL POLICY Connection attempts to unused ports (possible slow scan)"; flow:to_server; flags:S,CE; threshold:type both, track by_src, count 10, seconds 120; classtype:attempted-recon; sid:9000003; rev:1;)
+
+# 4) SSH brute-force - bez zmeny oproti profilu "pred"
+alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"LOCAL Possible SSH brute-force (threshold)"; flow:to_server; flags:S,CE; threshold:type both, track by_src, count 5, seconds 30; classtype:attempted-user; sid:9000004; rev:1;)
+
+# 5) SYN flood - bez zmeny oproti profilu "pred"
+alert tcp any any -> $HOME_NET [21,22,53,80] (msg:"LOCAL DoS Possible SYN flood (threshold)"; flow:to_server; flags:S,CE; threshold:type both, track by_dst, count 1000, seconds 1; classtype:attempted-dos; sid:9000005; rev:1;)

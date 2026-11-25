@@ -55,7 +55,7 @@ samostatné sieťové menné priestory). Kompromis: zdieľané jadro (pozri 5.5)
 | Komponent | Nástroj | Poznámka |
 |---|---|---|
 | IDS jadro | Suricata 8.0.7 | af-packet, systemd služba na hostiteľovi |
-| Pravidlá | ET Open + vlastné | 52 828 ET pravidiel + 2 vlastné (profil *pred*) / 3 vlastné (profil *po*) |
+| Pravidlá | ET Open + vlastné | 52 828 ET pravidiel + 4 vlastné (profil *pred*) / 5 vlastných (profil *po*) |
 | Ladenie FP | `threshold.config` | len v profile *po*, pozri sekciu 3 |
 | Prehliadanie alertov | EveBox 0.29.0 | SQLite backend, nenáročné nasadenie; nemá plnohodnotné dashboardy (5.5) |
 | Testovacia sieť | Docker Compose | victim, dvwa, attacker, client |
@@ -72,6 +72,8 @@ Dva profily vlastných pravidiel, prepínané skriptom `scripts/09_set_profile.s
 | sid 9000001 | prístup zvonka na `/vulnerabilities/` (politika) | bez zmeny |
 | sid 9000002 | ≥ 5 SYN / 5 s zo zdroja | ≥ **10** SYN / 5 s (rev 2) |
 | sid 9000003 | — | SYN na **nepoužívané porty**, ≥ 10 / **120 s** (detekcia pomalého scanu) |
+| sid 9000004 | **SSH brute-force:** ≥ 5 nových spojení na port 22 zo zdroja / 30 s | bez zmeny |
+| sid 9000005 | **SYN flood:** ≥ 1000 SYN na služby (21, 22, 53, 80) jedného cieľa / 1 s | bez zmeny |
 | `threshold.config` | prázdny | suppress `GPL ICMP PING *NIX` (2100366), `HTTP Response excessive header repetition` z DVWA (2221036), `ET INFO Web Crawl using Curl` (2002825) |
 
 **Prečo tieto zmeny:** dáta zo starého behu (2026-09-23, prepočítané z
@@ -88,6 +90,25 @@ Dva profily vlastných pravidiel, prepínané skriptom `scripts/09_set_profile.s
 neposiela, skener áno. Preto môže mať pravidlo dlhé okno a nízky prah
 bez FP — a zachytí aj scan spomalený pod prah pravidla 9000002.
 Limit: odstup > 12 s medzi paketmi prah 10/120 s opäť obíde (sekcia 9).
+
+**Pravidlá 9000004 a 9000005 — prahové pravidlá pre konkrétne útoky**
+(pripomienka vedúceho č. 6: vlastné pravidlá s prahmi pre SSH brute-force
+a SYN flood ako hlavný vlastný prínos). Sú súčasťou návrhu (kap. 3.4),
+preto sú v **oboch profiloch rovnaké** a porovnanie pred/po meria len
+vplyv ladenia.
+- **9000004 SSH brute-force:** obsah SSH je šifrovaný, neúspešné prihlásenia
+  v sieti nevidno, preto sa počítajú nové spojenia na port 22. Benígny
+  klient sa prihlasuje približne každých 10 – 40 s (najviac 3 spojenia /
+  30 s), hydra `-t 4` ich otvorí niekoľko za pár sekúnd. Na rozdiel od
+  9000002 alert priamo pomenuje typ útoku.
+- **9000005 SYN flood:** `track by_dst` a zdroj `any`, aby zachytil aj
+  flood s podvrhnutými zdrojovými adresami. Iba porty služieb, takže
+  rýchly scan celého rozsahu portov (každý port 1×) ho nespustí. Prah
+  1000/s je rádovo nad bežnou prevádzkou aj nad nikto/sqlmap.
+- **Treba overiť v behu *pred*:** wordlist má len 10 hesiel a správne je
+  6. v poradí, takže hydra urobí málo pokusov. Ak 9000004 na
+  `ssh_bruteforce` nezaberie, znížiť prah alebo rozšíriť wordlist
+  (a zdôvodniť to v kap. 5.3).
 
 Postup ladenia pre prácu: beh *pred* → v `results/runs/before_*/signatures.csv`
 pozri riadky `role=benign` → každú FP signatúru buď potlač (zdôvodni), alebo
@@ -239,7 +260,8 @@ a Suricata útok súčasne zachytila (vrátane vlastného pravidla 9000001).
 
 1. **Signatúrny/prahový prístup.** Jadrom je nasadenie a konfigurácia
    hotového IDS s prevažne hotovými pravidlami. Vlastný prínos: architektúra
-   testbedu, HOME_NET/EXTERNAL_NET, 3 vlastné pravidlá, ladenie pred/po,
+   testbedu, HOME_NET/EXTERNAL_NET, 5 vlastných pravidiel (prahové pre
+   SSH brute-force, SYN flood, rýchly a pomalý scan + politikové), ladenie pred/po,
    evázne scenáre a metodika vyhodnotenia — nie vlastný detekčný algoritmus.
 2. **Recall je binárny** (scenár áno/nie) — nehovorí, či alert zodpovedal
    správnemu typu útoku.
@@ -263,8 +285,8 @@ a Suricata útok súčasne zachytila (vrátane vlastného pravidla 9000001).
 | 3.6 Metodika | sekcia 8, `scripts/evaluate.py` (docstring) |
 | 4.1 Virtualizačné prostredie | sekcia 1, `compose/` |
 | 4.2 Inštalácia a konfigurácia IDS | sekcia 5, `scripts/00–05` |
-| 4.3 Pravidlá, evázia | sekcia 3, `rules/tuned/` |
-| 4.4 EveBox | `compose/docker-compose.yml` (služba evebox) |
+| 4.3 Nasadenie a tvorba pravidiel | sekcia 3, `rules/`, `rules/tuned/` |
+| 4.4 Zber logov a vizualizácia | `compose/docker-compose.yml` (služba evebox), `10_fix_log_rotation.sh` |
 | 4.5 Automatizácia scenárov | `scripts/run_experiment.sh`, `run_all.sh`, `lib.sh` |
 | 5.1–5.2 Výsledky a metriky | `results/runs/`, `results/aggregate_*.md` |
 | 5.3 Ladenie pred/po | `results/comparison.md` |

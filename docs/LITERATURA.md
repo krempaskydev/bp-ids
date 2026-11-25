@@ -52,9 +52,10 @@
 33. CISCO. *Snort 3 Documentation* [online]. [cit. 2026-MM-DD]. Dostupné z: https://docs.snort.org/
 34. ZEEK PROJECT. *Zeek Documentation* [online]. [cit. 2026-MM-DD]. Dostupné z: https://docs.zeek.org/
 35. WAZUH, INC. *Wazuh Documentation* [online]. [cit. 2026-MM-DD]. Dostupné z: https://documentation.wazuh.com/
-36. ISH, Jason. *EveBox* [online]. [cit. 2026-MM-DD]. Dostupné z: https://evebox.org/
-37. SQLMAP PROJECT. *sqlmap: Automatic SQL injection and database takeover tool* [online]. [cit. 2026-MM-DD]. Dostupné z: https://sqlmap.org/
-38. SULLO, Chris. *Nikto web server scanner* [online]. [cit. 2026-MM-DD]. Dostupné z: https://github.com/sullo/nikto
-39. VAN HAUSER. *THC-Hydra* [online]. [cit. 2026-MM-DD]. Dostupné z: https://github.com/vanhauser-thc/thc-hydra
-40. WOOD, Robin. *Damn Vulnerable Web Application (DVWA)* [online]. [cit. 2026-MM-DD]. Dostupné z: https://github.com/digininja/DVWA
-41. SANFILIPPO, Salvatore. *hping3* [online]. [cit. 2026-MM-DD]. Dostupné z: http://www.hping.org/
+36. OSSEC PROJECT. *OSSEC Documentation* [online]. [cit. 2026-MM-DD]. Dostupné z: https://www.ossec.net/docs/
+37. ISH, Jason. *EveBox* [online]. [cit. 2026-MM-DD]. Dostupné z: https://evebox.org/
+38. SQLMAP PROJECT. *sqlmap: Automatic SQL injection and database takeover tool* [online]. [cit. 2026-MM-DD]. Dostupné z: https://sqlmap.org/
+39. SULLO, Chris. *Nikto web server scanner* [online]. [cit. 2026-MM-DD]. Dostupné z: https://github.com/sullo/nikto
+40. VAN HAUSER. *THC-Hydra* [online]. [cit. 2026-MM-DD]. Dostupné z: https://github.com/vanhauser-thc/thc-hydra
+41. WOOD, Robin. *Damn Vulnerable Web Application (DVWA)* [online]. [cit. 2026-MM-DD]. Dostupné z: https://github.com/digininja/DVWA
+42. SANFILIPPO, Salvatore. *hping3* [online]. [cit. 2026-MM-DD]. Dostupné z: http://www.hping.org/

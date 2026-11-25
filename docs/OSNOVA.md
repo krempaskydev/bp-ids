@@ -4,6 +4,8 @@
 
 ## Úvod
 
+**Aktuálnosť témy:** rastúci počet útokov na lokálne siete a serverové služby, povinnosti detekcie a riešenia kybernetických bezpečnostných incidentov podľa zákona č. 69/2018 Z. z., IDS ako základný prvok monitorovania siete.
+
 **Hlavný cieľ:** Navrhnúť a implementovať systém na detekciu prienikov v izolovanej lokálnej sieti a overiť jeho účinnosť pri detekcii vybraných typov útokov.
 
 **Čiastkové ciele:**
@@ -12,11 +14,15 @@
 3. Implementovať riešenie vo virtualizovanom prostredí vrátane zberu a zobrazenia alertov.
 4. Otestovať riešenie na definovaných scenároch a vyhodnotiť ho pomocou metrík detekcie vrátane odolnosti voči evázii.
 
+**Metódy práce:** analýza odbornej literatúry a dokumentácie, porovnávacia analýza nástrojov podľa kritérií, návrh a implementácia testovacieho prostredia, experiment (opakované spúšťanie útočných scenárov na pozadí benígnej prevádzky), kvantitatívne vyhodnotenie metrík detekcie.
+
+**Štruktúra práce:** stručný opis obsahu kapitol 1 až 5.
+
 ## 1 Teoretické východiská
 
 ### 1.1 Bezpečnosť počítačových sietí
 - Základné pojmy: hrozba, zraniteľnosť, riziko, bezpečnostný incident
-- Dôvernosť, integrita a dostupnosť informácií
+- Dôvernosť, integrita a dostupnosť informácií (triáda CIA)
 
 ### 1.2 Typy sieťových útokov
 
@@ -46,15 +52,15 @@
 - Všeobecné princípy detekcie a prevencie
 - Vzťah k taktike Initial Access (TA0001), technika Exploit Public-Facing Application (T1190)
 
-#### 1.2.5 Ďalšie sieťové hrozby
+#### 1.2.5 Ďalšie sieťové hrozby (stručne)
+- Útoky typu MITM: ARP spoofing a DNS spoofing
 - Malware a komunikácia s riadiacim serverom (C2)
-- ARP spoofing
-- DNS spoofing
 
 ### 1.3 Systémy IDS a IPS
 - Rozdiel medzi IDS a IPS
 - Signatúrna, anomálna a hybridná detekcia
 - NIDS, HIDS a hybridné riešenia
+- Umiestnenie senzora: SPAN port, sieťový TAP, inline režim
 - True positive, true negative, false positive a false negative
 - Logovanie, alerting a základné metriky detekcie
 
@@ -64,35 +70,37 @@
 - Obfuskácia a zmena signatúr útoku
 - False negative ako dôsledok evázie
 
-### 1.5 Normy a legislatíva
-> [DOPLNIŤ podľa tvojej aktuálnej verzie — v poslanej osnove táto kapitola chýbala, vedúci ju však chváli. Nižšie je rekonštrukcia podľa jeho pripomienok.]
-#### 1.5.1 Normy a štandardy (ISO/IEC 27001, 27002, 27033-1, NIST SP 800-94)
-#### 1.5.2 Legislatíva SR (zákon č. 69/2018 Z. z., Trestný zákon č. 300/2005 Z. z. – § 247 až 247d)
-#### 1.5.3 Ochrana osobných údajov pri monitorovaní siete (GDPR, zákon č. 18/2018 Z. z.)
+### 1.5 Normy a legislatíva (stručne)
+- NIST SP 800-94: odporúčania pre návrh, nasadenie a prevádzku IDPS
+- ISO/IEC 27001:2022 a ISO/IEC 27002:2022, najmä opatrenia 8.16 Monitoring activities a 8.20 Networks security
+- ISO/IEC 27033: bezpečnosť sietí
+- Zákon č. 69/2018 Z. z. o kybernetickej bezpečnosti: požiadavky na detekciu a riešenie kybernetických bezpečnostných incidentov
+- Etické a právne aspekty testovania: Trestný zákon č. 300/2005 Z. z., § 247 až 247d (neoprávnený prístup do počítačového systému a súvisiace trestné činy)
+- Ochrana osobných údajov: IDS zachytáva prevádzku, ktorá môže obsahovať osobné údaje (GDPR, zákon č. 18/2018 Z. z.)
 
 ## 2 Analýza existujúcich riešení
 
-### 2.1 Charakteristika vybraných nástrojov
+### 2.1 Prehľad nástrojov (Snort, Suricata, Zeek, Wazuh/OSSEC)
 - Účel a typ nástroja, spôsob detekcie, hlavné funkcie, výstupy, možnosti nasadenia a obmedzenia
+- Výslovné zaradenie podľa typu: Snort a Suricata sú signatúrne NIDS, Zeek je nástroj na monitorovanie a analýzu sieťovej prevádzky, Wazuh/OSSEC je HIDS so SIEM funkciami
 
 ### 2.2 Porovnanie podľa kritérií
+- Keďže nástroje nie sú rovnakého typu, porovnanie hodnotí ich vhodnosť pre cieľ práce, nie priamy súboj rovnocenných produktov
 - Voľba a zdôvodnenie kritérií, porovnávacia tabuľka:
 
 | Kritérium | Čo porovnávať |
 |---|---|
-| Typ monitorovania | Sieťová prevádzka alebo koncové zariadenia |
+| Typ nástroja a monitorovania | Signatúrne NIDS, nástroj na monitorovanie siete, HIDS/SIEM; sieťová prevádzka alebo koncové zariadenia |
 | Hlavný účel | Detekcia, prevencia, analýza prevádzky, správa bezpečnostných udalostí |
 | Spôsob detekcie | Signatúry, pravidlá, anomálie, korelácia udalostí |
-| Licencia a náklady | Open source / komerčná / kombinovaný model, dostupnosť komunitnej verzie, nároky na infraštruktúru |
+| Výkon a škálovateľnosť | Viacvláknové spracovanie, priepustnosť, vhodnosť pre veľkosť testovaného prostredia |
 | Dostupnosť sád pravidiel | Dostupnosť a podmienky používania pravidiel (ET Open, Snort Community/Registered rules) |
+| Licencia a náklady | Open source / komerčná / kombinovaný model, dostupnosť komunitnej verzie, nároky na infraštruktúru |
 | Reakcia na hrozbu | Upozornenie, zaznamenanie udalosti, blokovanie alebo aktívna reakcia |
 | Výstupy a analýza | Upozornenia, logy, protokolové záznamy, formát a možnosti exportu |
 | Náročnosť nasadenia a správy | Inštalácia, konfigurácia, ladenie pravidiel, požiadavky na správcu |
-| Výkon a škálovateľnosť | Spracovanie objemu dát, vhodnosť pre veľkosť testovaného prostredia |
 | Integrácia | Prepojenie s dashboardom, SIEM alebo ďalšími bezpečnostnými nástrojmi |
 | Vhodnosť pre cieľ práce | Pokrytie testovacích scenárov a výskumnej otázky |
-
-- Porovnanie nástrojov za rovnakých podmienok
 
 ### 2.3 Výber nástroja a zdôvodnenie
 - Výber nástroja Suricata na základe porovnania v kapitole 2.2
@@ -100,9 +108,24 @@
 ## 3 Návrh riešenia
 
 ### 3.1 Topológia testovacej siete
+- Izolovaná sieť s útočníkom, legitímnym klientom a chránenými servermi (cieľ sieťových a webových útokov)
+- Vymedzenie chránenej siete (HOME_NET) a vonkajšej siete (EXTERNAL_NET)
+
 ### 3.2 Umiestnenie senzora
+- Pasívne sledovanie prevádzky na sieťovom moste (obdoba SPAN portu), zdôvodnenie oproti TAP a inline režimu
+
 ### 3.3 Návrh logovania, alertingu a vizualizácie
+- Formát EVE JSON, rotácia logov, nástroj na prehliadanie alertov
+
 ### 3.4 Návrh pravidiel (hotové sady a vlastné pravidlá)
+- Hotová sada pravidiel ET Open
+- Vlastné pravidlá s prahovými hodnotami (hlavný vlastný prínos):
+  - SSH brute-force: počet nových spojení na port 22 z jedného zdroja za časové okno
+  - SYN flood: počet SYN paketov na služby chráneného servera za sekundu
+  - rýchle opakované TCP spojenia z jedného zdroja (rýchly port scan)
+  - pokusy o spojenie na nepoužívané porty (detekcia spomaleného skenovania)
+  - politikové pravidlo: prístup zvonka na zraniteľné testovacie rozhranie webovej aplikácie
+- Ladenie pravidiel: potlačenie informačných signatúr bez bezpečnostnej hodnoty, úprava prahov (stav pred a po)
 
 ### 3.5 Testovacie scenáre
 1. Scenár 1: Nmap SYN scan so zisťovaním služieb a OS (prieskum – Active Scanning T1595, Network Service Discovery T1046)
@@ -111,37 +134,37 @@
 4. Scenár 4: SQL injection – sqlmap proti DVWA (Initial Access – Exploit Public-Facing Application, T1190)
 5. Scenár 5: sken webových zraniteľností – Nikto (prieskum – Active Scanning, T1595)
 6. Scenár 6: low-and-slow port scan – evázny scenár (nadväzuje na kap. 1.4), s kontrolným scanom bez spomalenia
-7. Scenár 7: port scan s fragmentáciou paketov (nmap -f alebo --mtu) – evázny scenár (nadväzuje na kap. 1.4)
+7. Scenár 7: port scan s fragmentáciou paketov (nmap -f) – evázny scenár (nadväzuje na kap. 1.4)
 
 ### 3.6 Metodika vyhodnotenia
-- Generovanie benígnej (bežnej) prevádzky na pozadí (web, DNS, SSH prihlásenia, prenos súborov). Bez nej sa nedajú merať false positives.
-- Ground truth: evidencia času začiatku a konca, zdrojovej IP a typu každého útoku (log z automatizačného skriptu v kap. 4.5), podľa ktorej sa alerty zaradia ako TP/FP/FN.
+- Bežná (benígna) prevádzka na pozadí počas celého experimentu: web, DNS, SSH prihlásenia, prenos súborov z legitímneho klienta. Bez nej sa nedajú merať false positives ani precision.
+- Ground truth: evidencia času začiatku a konca, zdrojovej IP a typu každého útoku (log z automatizačného skriptu v kap. 4.5), podľa ktorej sa alerty zaradia ako TP/FP/FN/TN.
 - Metriky: TP, FP, FN, TN, precision, recall, F1-skóre, latencia detekcie (čas od začiatku útoku po prvý alert).
 - Opakovateľnosť: každý scenár spustiť viackrát (napr. 3×) za rovnakých podmienok.
 - Kritériá úspešnosti: detekcia všetkých neevázných scenárov, čo najnižší počet FP po ladení pravidiel, vyhodnotenie evázných scenárov zvlášť.
 
 ## 4 Implementácia navrhnutého riešenia
 
-### 4.1 Návrh a realizácia virtualizačného prostredia
-- Charakteristika virtualizačného prostredia (kontajnerová virtualizácia – Docker)
-- Konfigurácia kontajnerov a ich úloh (útočník, legitímny klient, ciele útokov)
-- Návrh sieťovej topológie
+### 4.1 Virtualizačné prostredie
+- Zdôvodnenie kontajnerovej virtualizácie (Docker) namiesto plných virtuálnych strojov: nároky na diskový priestor a výkon, rýchle opakovanie experimentov
+- Role v prostredí: útočník, legitímny klient, obete (server so službami, webová aplikácia DVWA), senzor IDS, nástroj na prehliadanie alertov
+- Realizácia sieťovej topológie
 
-### 4.2 Inštalácia a konfigurácia systému IDS
+### 4.2 Inštalácia a konfigurácia IDS
 - Inštalácia zvoleného IDS
-- Konfigurácia sieťového rozhrania
+- Konfigurácia sieťového rozhrania a sietí HOME_NET/EXTERNAL_NET
 - Konfigurácia a overenie funkčnosti IDS
 
-### 4.3 Nasadenie a konfigurácia detekčných pravidiel
-- Implementácia základných detekčných pravidiel
-- Tvorba a úprava pravidiel pre testovacie scenáre
+### 4.3 Nasadenie a tvorba pravidiel
+- Nasadenie a aktualizácia sady ET Open
+- Tvorba vlastných prahových pravidiel (SSH brute-force, SYN flood, skenovanie) a politikového pravidla
 - Konfigurácia detekcie eváznych techník
+- Profily pravidiel pred a po ladení
 
-### 4.4 Zber, spracovanie a prehliadanie bezpečnostných udalostí pomocou EveBox
-- Konfigurácia výstupu IDS vo formáte EVE JSON
-- Inštalácia a konfigurácia EveBox
-- Prehliadanie a správa detekovaných alertov
-- Zdôvodnenie výberu nástroja (nenáročné nasadenie, bez plnohodnotných dashboardov) a jeho využitie v navrhnutom riešení
+### 4.4 Zber logov a vizualizácia
+- Konfigurácia výstupu IDS vo formáte EVE JSON a rotácie logov
+- Inštalácia a konfigurácia EveBox, prehliadanie a správa detekovaných alertov
+- Zdôvodnenie výberu EveBox oproti ELK Stack alebo Wazuh dashboard (nenáročné nasadenie v obmedzenom prostredí)
 
 ### 4.5 Automatizácia testovacích scenárov
 - Skripty na spúšťanie scenárov a generovanie benígnej prevádzky
@@ -151,16 +174,46 @@
 ## 5 Testovanie a vyhodnotenie
 
 ### 5.1 Priebeh a výsledky jednotlivých scenárov
+- Pre každý scenár: priebeh útoku, počet a typ alertov, najčastejšie signatúry, latencia detekcie
+- Ukážky alertov v EveBox a v EVE JSON
+
 ### 5.2 Vyhodnotenie metrík (súhrnná tabuľka)
+- TP, FP, FN, TN, precision, recall, F1-skóre, latencia ako priemer ± smerodajná odchýlka z opakovaných behov
+- Porovnanie s kritériami úspešnosti z kap. 3.6
+
 ### 5.3 Ladenie pravidiel (stav pred a po)
+- Analýza false positives z benígnej prevádzky a zdôvodnenie každej úpravy
+- Porovnanie metrík pred a po ladení
+
 ### 5.4 Výsledky eváznych scenárov
+- Low-and-slow scan v porovnaní s kontrolným scanom bez spomalenia
+- Fragmentovaný scan
+- Ktoré pravidlá útok zachytili, ktoré obišiel a prečo
+
 ### 5.5 Diskusia a limity riešenia
+- Limity signatúrnej a prahovej detekcie, binárny charakter recall na úrovni scenárov
+- Syntetická benígna prevádzka, izolácia kontajnerov oproti virtuálnym strojom
 - Limity EveBox (bez plnohodnotných dashboardov), možnosť rozšírenia o ELK Stack alebo Wazuh dashboard
 
 ## Záver
 - Zhodnotenie splnenia hlavného cieľa a každého čiastkového cieľa
+- Možnosti ďalšieho rozvoja
 
 ## Zoznam použitej literatúry
 
 ## Prílohy
 - Konfiguračné súbory, vlastné pravidlá, skripty (repozitár projektu)
+- Ukážky logov (EVE JSON)
+- Snímky obrazovky z EveBox
+
+## Predpokladaný rozsah kapitol (spolu 30 – 40 normostrán)
+
+| Časť | Normostrany | Podiel |
+|---|---|---|
+| Úvod | 1 – 2 | ~5 % |
+| 1 Teoretické východiská | 9 – 11 | ~30 % |
+| 2 Analýza existujúcich riešení | 4 – 5 | 10 – 15 % |
+| 3 Návrh riešenia | 6 – 7 | |
+| 4 Implementácia navrhnutého riešenia | 6 – 7 | spolu ≥ 50 % |
+| 5 Testovanie a vyhodnotenie | 6 – 8 | |
+| Záver | 1 – 2 | ~5 % |
