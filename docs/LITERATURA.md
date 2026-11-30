@@ -1,61 +1,115 @@
 # Zoznam použitej literatúry
 
-## Knižné publikácie
+CISCO, 2026a. *Snort 3 Rule Writing Guide* [online]. [cit. 2026-11-26]. Dostupné z: https://docs.snort.org/
 
-1. KOLOUCH, Jan, Pavel BAŠTA a kol. *CyberSecurity*. 1. vyd. Praha: CZ.NIC, z. s. p. o., 2019. 556 s. Edice CZ.NIC. ISBN 978-80-88168-31-7.
-2. LEVICKÝ, Dušan. *Základy kybernetickej bezpečnosti*. 1. vyd. Košice: Elfa, 2020. ISBN 978-80-8086-280-0.
-3. LYON, Gordon. *Nmap Network Scanning: The Official Nmap Project Guide to Network Discovery and Security Scanning* [online]. Sunnyvale: Insecure.Com LLC, 2009 [cit. 2026-MM-DD]. Dostupné z: https://nmap.org/book/
-4. STALLINGS, William a Lawrie BROWN. *Computer Security: Principles and Practice*. 4. vyd. New York: Pearson, 2018. ISBN 978-0-13-479410-5.
-5. ŠULC, Vladimír. *Kybernetická bezpečnost*. Plzeň: Vydavatelství a nakladatelství Aleš Čeněk, 2018. 147 s. ISBN 978-80-7380-737-5.
+CISCO, 2026b. *Snort – Network Intrusion Detection & Prevention System* [online]. [cit. 2026-11-26]. Dostupné z: https://www.snort.org/
 
-## Vedecké články a príspevky v zborníkoch
+CISCO, 2026c. *What are the differences in the rule sets?* [online]. [cit. 2026-11-26]. Dostupné z: https://snort.org/faq/what-are-the-differences-in-the-rule-sets
 
-6. BAGUI, Sikha S. et al. Detecting Reconnaissance and Discovery Tactics from the MITRE ATT&CK Framework in Zeek Conn Logs Using Spark's Machine Learning in the Big Data Framework. *Sensors*. 2022, roč. 22, č. 20, čl. 7999. ISSN 1424-8220. DOI: 10.3390/s22207999.
-7. BASHIR, Uzair a Manzoor CHACHOO. Intrusion detection and prevention system: Challenges & opportunities. In: *2014 International Conference on Computing for Sustainable Global Development (INDIACom)*. New Delhi: IEEE, 2014, s. 806–809. DOI: 10.1109/IndiaCom.2014.6828073.
-8. DAY, David a Benjamin BURNS. A performance analysis of Snort and Suricata network intrusion detection and prevention engines. In: *ICDS 2011: The Fifth International Conference on Digital Society*. IARIA, 2011, s. 187–192.
-9. LIAO, Hung-Jen et al. Intrusion detection system: A comprehensive review. *Journal of Network and Computer Applications*. 2013, roč. 36, č. 1, s. 16–24. ISSN 1084-8045. DOI: 10.1016/j.jnca.2012.09.004.
-10. RING, Markus, Dieter LANDES a Andreas HOTHO. Detection of slow port scans in flow-based network traffic. *PLOS ONE*. 2018, roč. 13, č. 9, čl. e0204507. ISSN 1932-6203. DOI: 10.1371/journal.pone.0204507.
-11. SHAH, Syed Ali Raza a Biju ISSAC. Performance comparison of intrusion detection systems and application of machine learning to Snort system. *Future Generation Computer Systems*. 2018, roč. 80, s. 157–170. ISSN 0167-739X. DOI: 10.1016/j.future.2017.10.016.
+EDDY, Wesley M., 2007. *TCP SYN Flooding Attacks and Common Mitigations* [online]. RFC 4987. Internet Engineering Task Force. [cit. 2026-10-22]. Dostupné z: https://doi.org/10.17487/RFC4987
 
-## Technické správy a štandardy
+EDDY, Wesley M., ed., 2022. *Transmission Control Protocol (TCP)* [online]. RFC 9293. Internet Engineering Task Force. [cit. 2026-11-10]. DOI: 10.17487/RFC9293. Dostupné z: https://www.rfc-editor.org/rfc/rfc9293.html
 
-12. EDDY, Wesley. *TCP SYN Flooding Attacks and Common Mitigations* [online]. RFC 4987. Internet Engineering Task Force, 2007 [cit. 2026-MM-DD]. DOI: 10.17487/RFC4987. Dostupné z: https://www.rfc-editor.org/rfc/rfc4987
-13. EDDY, Wesley, ed. *Transmission Control Protocol (TCP)* [online]. RFC 9293. Internet Engineering Task Force, 2022 [cit. 2026-10-19]. DOI: 10.17487/RFC9293. Dostupné z: https://www.rfc-editor.org/rfc/rfc9293
-14. ISO/IEC 27001:2022. *Information security, cybersecurity and privacy protection – Information security management systems – Requirements*. Ženeva: ISO, 2022.
-15. ISO/IEC 27002:2022. *Information security, cybersecurity and privacy protection – Information security controls*. Ženeva: ISO, 2022.
-16. ISO/IEC 27033-1:2015. *Information technology – Security techniques – Network security – Part 1: Overview and concepts*. Ženeva: ISO, 2015.
-17. PTACEK, Thomas H. a Timothy N. NEWSHAM. *Insertion, Evasion, and Denial of Service: Eluding Network Intrusion Detection* [online]. Calgary: Secure Networks, Inc., 1998 [cit. 2026-MM-DD]. Dostupné z: https://insecure.org/stf/secnet_ids/secnet_ids.html
-18. SCARFONE, Karen a Peter MELL. *Guide to Intrusion Detection and Prevention Systems (IDPS)*. NIST Special Publication 800-94. Gaithersburg: National Institute of Standards and Technology, 2007. DOI: 10.6028/NIST.SP.800-94.
+EURÓPSKY PARLAMENT A RADA EURÓPSKEJ ÚNIE, 2016. *Nariadenie Európskeho parlamentu a Rady (EÚ) 2016/679 z 27. apríla 2016 o ochrane fyzických osôb pri spracúvaní osobných údajov a o voľnom pohybe takýchto údajov, ktorým sa zrušuje smernica 95/46/ES (všeobecné nariadenie o ochrane údajov)* [online]. Úradný vestník Európskej únie, L 119, 4. 5. 2016, s. 1–88. [cit. 2026-11-25]. Dostupné z: https://eur-lex.europa.eu/eli/reg/2016/679
 
-## Legislatíva
+ISO/IEC 27001:2022. *Information security, cybersecurity and privacy protection – Information security management systems – Requirements* [online]. Geneva: International Organization for Standardization, 2022. [cit. 2026-11-25]. Dostupné z: https://www.iso.org/standard/27001
 
-19. Nariadenie Európskeho parlamentu a Rady (EÚ) 2016/679 z 27. apríla 2016 o ochrane fyzických osôb pri spracúvaní osobných údajov a o voľnom pohybe takýchto údajov, ktorým sa zrušuje smernica 95/46/ES (všeobecné nariadenie o ochrane údajov). *Úradný vestník Európskej únie*. 2016, L 119, s. 1–88. Dostupné z: https://eur-lex.europa.eu/eli/reg/2016/679/oj
-20. Zákon č. 18/2018 Z. z. o ochrane osobných údajov a o zmene a doplnení niektorých zákonov v znení neskorších predpisov [online]. [cit. 2026-MM-DD]. Dostupné z: https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2018/18/
-21. Zákon č. 69/2018 Z. z. o kybernetickej bezpečnosti a o zmene a doplnení niektorých zákonov v znení neskorších predpisov [online]. [cit. 2026-MM-DD]. Dostupné z: https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2018/69/
-22. Zákon č. 300/2005 Z. z. Trestný zákon v znení neskorších predpisov [online]. [cit. 2026-MM-DD]. Dostupné z: https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2005/300/
+ISO/IEC 27002:2022. *Information security, cybersecurity and privacy protection – Information security controls* [online]. Geneva: International Organization for Standardization, 2022. [cit. 2026-11-25]. Dostupné z: https://www.iso.org/standard/75652.html
 
-## Online zdroje – MITRE ATT&CK a OWASP
+ISO/IEC 27033-1:2015. *Information technology – Security techniques – Network security – Part 1: Overview and concepts* [online]. Geneva: International Organization for Standardization, 2015. [cit. 2026-11-25]. Dostupné z: https://www.iso.org/standard/63461.html
 
-23. MITRE CORPORATION. Credential Access (TA0006). In: *MITRE ATT&CK* [online]. [cit. 2026-MM-DD]. Dostupné z: https://attack.mitre.org/tactics/TA0006/
-24. MITRE CORPORATION. Discovery (TA0007). In: *MITRE ATT&CK* [online]. [cit. 2026-MM-DD]. Dostupné z: https://attack.mitre.org/tactics/TA0007/
-25. MITRE CORPORATION. Exploit Public-Facing Application (T1190). In: *MITRE ATT&CK* [online]. [cit. 2026-MM-DD]. Dostupné z: https://attack.mitre.org/techniques/T1190/
-26. MITRE CORPORATION. Impact (TA0040). In: *MITRE ATT&CK* [online]. [cit. 2026-MM-DD]. Dostupné z: https://attack.mitre.org/tactics/TA0040/
-27. MITRE CORPORATION. Initial Access (TA0001). In: *MITRE ATT&CK* [online]. [cit. 2026-MM-DD]. Dostupné z: https://attack.mitre.org/tactics/TA0001/
-28. MITRE CORPORATION. Network Denial of Service (T1498). In: *MITRE ATT&CK* [online]. [cit. 2026-MM-DD]. Dostupné z: https://attack.mitre.org/techniques/T1498/
-29. MITRE CORPORATION. Reconnaissance (TA0043). In: *MITRE ATT&CK* [online]. [cit. 2026-MM-DD]. Dostupné z: https://attack.mitre.org/tactics/TA0043/
-30. OWASP FOUNDATION. *OWASP Top 10:2021* [online]. 2021 [cit. 2026-MM-DD]. Dostupné z: https://owasp.org/Top10/
-31. OWASP FOUNDATION. *OWASP Web Security Testing Guide* [online]. [cit. 2026-MM-DD]. Dostupné z: https://owasp.org/www-project-web-security-testing-guide/
+JOINT TASK FORCE TRANSFORMATION INITIATIVE, 2012. *Guide for Conducting Risk Assessments* [online]. NIST Special Publication 800-30, Revision 1. Gaithersburg: National Institute of Standards and Technology. [cit. 2026-10-16]. Dostupné z: https://doi.org/10.6028/NIST.SP.800-30r1
 
-## Dokumentácia nástrojov
+KENT, Karen a Murugiah SOUPPAYA, 2006. *Guide to Computer Security Log Management* [online]. NIST Special Publication 800-92. Gaithersburg: National Institute of Standards and Technology. [cit. 2026-11-03]. Dostupné z: https://doi.org/10.6028/NIST.SP.800-92
 
-32. OPEN INFORMATION SECURITY FOUNDATION. *Suricata User Guide* [online]. [cit. 2026-MM-DD]. Dostupné z: https://docs.suricata.io/
-33. CISCO. *Snort 3 Documentation* [online]. [cit. 2026-MM-DD]. Dostupné z: https://docs.snort.org/
-34. ZEEK PROJECT. *Zeek Documentation* [online]. [cit. 2026-MM-DD]. Dostupné z: https://docs.zeek.org/
-35. WAZUH, INC. *Wazuh Documentation* [online]. [cit. 2026-MM-DD]. Dostupné z: https://documentation.wazuh.com/
-36. OSSEC PROJECT. *OSSEC Documentation* [online]. [cit. 2026-MM-DD]. Dostupné z: https://www.ossec.net/docs/
-37. ISH, Jason. *EveBox* [online]. [cit. 2026-MM-DD]. Dostupné z: https://evebox.org/
-38. SQLMAP PROJECT. *sqlmap: Automatic SQL injection and database takeover tool* [online]. [cit. 2026-MM-DD]. Dostupné z: https://sqlmap.org/
-39. SULLO, Chris. *Nikto web server scanner* [online]. [cit. 2026-MM-DD]. Dostupné z: https://github.com/sullo/nikto
-40. VAN HAUSER. *THC-Hydra* [online]. [cit. 2026-MM-DD]. Dostupné z: https://github.com/vanhauser-thc/thc-hydra
-41. WOOD, Robin. *Damn Vulnerable Web Application (DVWA)* [online]. [cit. 2026-MM-DD]. Dostupné z: https://github.com/digininja/DVWA
-42. SANFILIPPO, Salvatore. *hping3* [online]. [cit. 2026-MM-DD]. Dostupné z: http://www.hping.org/
+MITRE, b. r.-a. *Active Scanning: Technique T1595* [online]. MITRE ATT&CK. [cit. 2026-10-22]. Dostupné z: https://attack.mitre.org/techniques/T1595/
+
+MITRE, b. r.-b. *Adversary-in-the-Middle: ARP Cache Poisoning. Sub-technique T1557.002* [online]. MITRE ATT&CK. [cit. 2026-11-29]. Dostupné z: https://attack.mitre.org/techniques/T1557/002/
+
+MITRE, b. r.-c. *Brute Force: Technique T1110* [online]. MITRE ATT&CK. [cit. 2026-10-22]. Dostupné z: https://attack.mitre.org/techniques/T1110/
+
+MITRE, b. r.-d. *Command and Control: Tactic TA0011* [online]. MITRE ATT&CK. [cit. 2026-10-22]. Dostupné z: https://attack.mitre.org/tactics/TA0011/
+
+MITRE, b. r.-e. *Credential Access: Tactic TA0006* [online]. MITRE ATT&CK. [cit. 2026-10-22]. Dostupné z: https://attack.mitre.org/tactics/TA0006/
+
+MITRE, b. r.-f. *Direct Network Flood: Sub-technique T1498.001* [online]. MITRE ATT&CK. [cit. 2026-10-22]. Dostupné z: https://attack.mitre.org/techniques/T1498/001/
+
+MITRE, b. r.-g. *Discovery: Tactic TA0007* [online]. MITRE ATT&CK. [cit. 2026-10-22]. Dostupné z: https://attack.mitre.org/tactics/TA0007/
+
+MITRE, b. r.-h. *Enterprise Techniques* [online]. MITRE ATT&CK. [cit. 2026-10-22]. Dostupné z: https://attack.mitre.org/techniques/
+
+MITRE, b. r.-i. *Impact: Tactic TA0040* [online]. MITRE ATT&CK. [cit. 2026-10-22]. Dostupné z: https://attack.mitre.org/tactics/TA0040/
+
+MITRE, b. r.-j. *Initial Access: Tactic TA0001* [online]. MITRE ATT&CK. [cit. 2026-10-22]. Dostupné z: https://attack.mitre.org/tactics/TA0001/
+
+MITRE, b. r.-k. *Network Denial of Service: Technique T1498* [online]. MITRE ATT&CK. [cit. 2026-10-22]. Dostupné z: https://attack.mitre.org/techniques/T1498/
+
+MITRE, b. r.-l. *Network Service Discovery: Technique T1046* [online]. MITRE ATT&CK. [cit. 2026-10-22]. Dostupné z: https://attack.mitre.org/techniques/T1046/
+
+MITRE, b. r.-m. *Reconnaissance: Tactic TA0043* [online]. MITRE ATT&CK. [cit. 2026-10-22]. Dostupné z: https://attack.mitre.org/tactics/TA0043/
+
+MITRE, b. r.-n. *CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')* [online]. Common Weakness Enumeration. [cit. 2026-10-22]. Dostupné z: https://cwe.mitre.org/data/definitions/79.html
+
+MITRE, b. r.-o. *CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')* [online]. Common Weakness Enumeration. [cit. 2026-10-22]. Dostupné z: https://cwe.mitre.org/data/definitions/89.html
+
+MITRE, b. r.-p. *CWE-284: Improper Access Control* [online]. Common Weakness Enumeration. [cit. 2026-10-22]. Dostupné z: https://cwe.mitre.org/data/definitions/284.html
+
+MITRE, b. r.-q. *Common Weakness Enumeration* [online]. [cit. 2026-10-22]. Dostupné z: https://cwe.mitre.org/
+
+MITRE, b. r.-r. *Exploit Public-Facing Application: Technique T1190* [online]. MITRE ATT&CK. [cit. 2026-10-22]. Dostupné z: https://attack.mitre.org/techniques/T1190/
+
+MITRE, 2026. *Obfuscated Files or Information: Technique T1027* [online]. MITRE ATT&CK, verzia 2.0, aktualizované 2026-09-11. [cit. 2026-11-10]. Dostupné z: https://attack.mitre.org/techniques/T1027/
+
+NATIONAL INSTITUTE OF STANDARDS AND TECHNOLOGY, 2004. *Standards for Security Categorization of Federal Information and Information Systems* [online]. FIPS Publication 199. Gaithersburg: National Institute of Standards and Technology. [cit. 2026-10-16]. Dostupné z: https://doi.org/10.6028/NIST.FIPS.199
+
+NATIONAL INSTITUTE OF STANDARDS AND TECHNOLOGY, 2024. *The NIST Cybersecurity Framework (CSF) 2.0* [online]. NIST CSWP 29. Gaithersburg: National Institute of Standards and Technology. [cit. 2026-10-16]. Dostupné z: https://doi.org/10.6028/NIST.CSWP.29
+
+NELSON, Alex, Sanjay REKHI, Murugiah SOUPPAYA a Karen SCARFONE, 2025. *Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile* [online]. NIST Special Publication 800-61, Revision 3. Gaithersburg: National Institute of Standards and Technology. [cit. 2026-10-17]. Dostupné z: https://doi.org/10.6028/NIST.SP.800-61r3
+
+OPEN INFORMATION SECURITY FOUNDATION (OISF), b. r. *Eve JSON Format* [online]. Suricata User Guide, verzia 8.0.2. [cit. 2026-11-03]. Dostupné z: https://docs.suricata.io/en/suricata-8.0.2/output/eve/eve-json-format.html
+
+OPEN INFORMATION SECURITY FOUNDATION (OISF), 2026a. *Adding Your Own Rules* [online]. Suricata User Guide, verzia 8.0.2. [cit. 2026-11-10]. Dostupné z: https://docs.suricata.io/en/suricata-8.0.2/rule-management/adding-your-own-rules.html
+
+OPEN INFORMATION SECURITY FOUNDATION (OISF), 2026b. *Rule Management with Suricata-Update* [online]. Suricata User Guide, verzia 7.0.13. [cit. 2026-11-10]. Dostupné z: https://docs.suricata.io/en/suricata-7.0.13/rule-management/suricata-update.html
+
+OPEN INFORMATION SECURITY FOUNDATION (OISF), 2026c. *Eve JSON Output* [online]. Suricata User Guide, verzia 8.0.0. [cit. 2026-11-10]. Dostupné z: https://docs.suricata.io/en/suricata-8.0.0/output/eve/eve-json-output.html
+
+OPEN INFORMATION SECURITY FOUNDATION (OISF), 2026d. *Inspection of Raw Stream Data* [online]. Suricata Developer Guide, verzia 8.0.3. [cit. 2026-11-25]. Dostupné z: https://docs.suricata.io/en/suricata-8.0.3/devguide/internals/engines/stream/inspection_raw_data.html
+
+OPEN INFORMATION SECURITY FOUNDATION (OISF), 2026e. *Suricata: Observe. Protect. Adapt.* [online]. [cit. 2026-11-26]. Dostupné z: https://suricata.io/
+
+POSTEL, Jon, 1981. *Internet Protocol* [online]. RFC 791. Information Sciences Institute, University of Southern California. [cit. 2026-11-29]. DOI: 10.17487/RFC0791. Dostupné z: https://www.rfc-editor.org/info/rfc791/
+
+PUCCETTI, Tommaso a Andrea CECCARELLI, 2026. On detection latencies of network intrusion detectors – discussion and application [online]. *Empirical Software Engineering*. Roč. 31, čl. 23. ISSN 1573-7616. [cit. 2026-11-03]. Dostupné z: https://doi.org/10.1007/s10664-025-10766-3
+
+RING, Markus, Dieter LANDES a Andreas HOTHO, 2018. Detection of slow port scans in flow-based network traffic [online]. *PLOS ONE*. Roč. 13, č. 9, čl. e0204507. ISSN 1932-6203. [cit. 2026-11-25]. Dostupné z: https://doi.org/10.1371/journal.pone.0204507
+
+ROSE, Scott, Cricket LIU a Ross GIBSON, 2026. *Secure Domain Name System (DNS) Deployment Guide* [online]. NIST Special Publication 800-81, Revision 3. Gaithersburg: National Institute of Standards and Technology. [cit. 2026-10-25]. Dostupné z: https://doi.org/10.6028/NIST.SP.800-81r3
+
+SCARFONE, Karen a Peter MELL, 2007. *Guide to Intrusion Detection and Prevention Systems (IDPS)* [online]. NIST Special Publication 800-94. Gaithersburg: National Institute of Standards and Technology. [cit. 2026-11-25]. Dostupné z: https://doi.org/10.6028/NIST.SP.800-94
+
+SCARFONE, Karen, Murugiah SOUPPAYA, Amanda CODY a Angela OREBAUGH, 2008. *Technical Guide to Information Security Testing and Assessment* [online]. NIST Special Publication 800-115. Gaithersburg: National Institute of Standards and Technology. [cit. 2026-10-25]. Dostupné z: https://doi.org/10.6028/NIST.SP.800-115
+
+SECURITY ONION SOLUTIONS, LLC, 2026a. Suricata. In: *Security Onion Documentation 2.4* [online]. [cit. 2026-11-26]. Dostupné z: https://docs.securityonion.net/en/2.4/suricata.html#suricata
+
+SECURITY ONION SOLUTIONS, LLC, 2026b. Zeek. In: *Security Onion Documentation 2.4* [online]. [cit. 2026-11-26]. Dostupné z: https://docs.securityonion.net/en/2.4/zeek.html#zeek
+
+SLOVENSKÁ REPUBLIKA, 2005. *Zákon č. 300/2005 Z. z. Trestný zákon v znení neskorších predpisov* [online]. [cit. 2026-11-25]. Dostupné z: https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2005/300/
+
+SLOVENSKÁ REPUBLIKA, 2018a. *Zákon č. 18/2018 Z. z. o ochrane osobných údajov a o zmene a doplnení niektorých zákonov v znení neskorších predpisov* [online]. [cit. 2026-11-25]. Dostupné z: https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2018/18/
+
+SLOVENSKÁ REPUBLIKA, 2018b. *Zákon č. 69/2018 Z. z. o kybernetickej bezpečnosti a o zmene a doplnení niektorých zákonov v znení neskorších predpisov* [online]. [cit. 2026-11-25]. Dostupné z: https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2018/69/
+
+SOKOLOVA, Marina a Guy LAPALME, 2009. A systematic analysis of performance measures for classification tasks [online]. *Information Processing & Management*. Roč. 45, č. 4, s. 427–437. ISSN 0306-4573. [cit. 2026-11-03]. Dostupné z: https://doi.org/10.1016/j.ipm.2009.03.002
+
+SOUPPAYA, Murugiah a Karen SCARFONE, 2013. *Guide to Malware Incident Prevention and Handling for Desktops and Laptops* [online]. NIST Special Publication 800-83, Revision 1. Gaithersburg: National Institute of Standards and Technology. [cit. 2026-10-25]. Dostupné z: https://doi.org/10.6028/NIST.SP.800-83r1
+
+TEMOSHOK, David, James FENTON, Yee-Yin CHOONG, Naomi LEFKOVITZ, Andrew REGENSCHEID, Ryan GALLUZZO a Justin RICHER, 2025. *Digital Identity Guidelines: Authentication and Authenticator Management* [online]. NIST Special Publication 800-63B-4. Gaithersburg: National Institute of Standards and Technology. [cit. 2026-10-25]. Dostupné z: https://doi.org/10.6028/NIST.SP.800-63B-4
+
+THE ZEEK PROJECT, 2026. *The Zeek Network Security Monitor: About Zeek* [online]. [cit. 2026-11-26]. Dostupné z: https://zeek.org/about/
+
+WALEED, Abdul, Abdul Fareed JAMALI a Ammar MASOOD, 2022. Which open-source IDS? Snort, Suricata or Zeek [online]. *Computer Networks*. Čl. 109116. [cit. 2026-11-26]. Dostupné z: https://doi.org/10.1016/j.comnet.2022.109116
+
+WAZUH, 2026. *Wazuh Documentation* [online]. [cit. 2026-11-26]. Dostupné z: https://documentation.wazuh.com/current/index.html
+
+YLONEN, Tatu a Chris LONVICK, 2006. *The Secure Shell (SSH) Authentication Protocol* [online]. RFC 4252. Internet Engineering Task Force. [cit. 2026-11-03]. Dostupné z: https://doi.org/10.17487/RFC4252
