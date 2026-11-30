@@ -25,7 +25,12 @@ fi
 systemctl is-active --quiet suricata || { echo "CHYBA: Suricata nebezi"; exit 1; }
 
 cd "$PROJECT_DIR/compose"
-docker compose up -d --build
+# EveBox sa pocas merani NESPUSTA: indexuje cely eve.json do vlastnej
+# databazy (namerane ~5 GB za jeden beh), co pri opakovanych behoch zaplni
+# disk. Na vysledky merania nema vplyv - evaluate.py cita priamo eve.json.
+# Na prehliadanie alertov / screenshoty: docker compose up -d evebox
+docker compose up -d --build victim dvwa attacker client
+docker compose stop evebox 2>/dev/null || true
 sleep 10
 
 now() { date -u +%Y-%m-%dT%H:%M:%S.%3NZ; }

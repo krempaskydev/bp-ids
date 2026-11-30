@@ -191,7 +191,15 @@ Jeden beh: `client` spustí benígnu prevádzku → `attacker` vykoná
 prevádzka sa zastaví → `evaluate.py` → po všetkých behoch `aggregate.py`.
 Medzi profilmi **nespúšťaj `suricata-update`** (zmenila by sa ET sada).
 
-Alerty v dashboarde: http://127.0.0.1:5636
+Medzi scenármi 6a → 6 → 7 je pauza 130 s (dlhšia ako 120 s okno pravidla
+9000003), inak by alert z predchádzajúceho scenára potlačil detekciu
+nasledujúceho (pozri `results/archive/2026-11-30_after_neplatny/`).
+Jeden beh preto trvá ~13 min.
+
+**EveBox počas meraní nebeží** (`run_experiment.sh` ho zastaví): jeho
+databáza narastie o ~5 GB za beh. Na prehliadanie alertov a screenshoty ho
+spusti zvlášť: `cd compose && docker compose up -d evebox`, potom
+http://127.0.0.1:5636.
 
 ## 7. Testovacie scenáre (kap. 3.5)
 
