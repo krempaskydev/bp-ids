@@ -33,7 +33,7 @@ alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL POLICY External access
 #    v okne A zaroven najviac 1x za toto okno.
 alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL POLICY Possible fast TCP port scan (threshold)"; flow:to_server; flags:S; threshold:type both, track by_src, count 5, seconds 5; classtype:attempted-recon; sid:9000002; rev:1;)
 
-# 4) SSH brute-force (prahove pravidlo, pripomienka veduceho c. 6):
+# 4) SSH brute-force (prahove pravidlo, vlastny navrh - kap. 3.4):
 #    5 a viac novych TCP spojeni na port 22 z jedneho zdroja za 30 s.
 #    Obsah SSH je sifrovany, takze neuspesne prihlasenia sa v sieti nedaju
 #    vidiet - detekcia preto stoji na frekvencii novych spojeni (kazdy pokus
@@ -45,7 +45,7 @@ alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL POLICY Possible fast TC
 #    priamo pomenuje typ utoku (brute-force, nie "port scan").
 alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"LOCAL Possible SSH brute-force (threshold)"; flow:to_server; flags:S,CE; threshold:type both, track by_src, count 5, seconds 30; classtype:attempted-user; sid:9000004; rev:1;)
 
-# 5) SYN flood (prahove pravidlo, pripomienka veduceho c. 6):
+# 5) SYN flood (prahove pravidlo, vlastny navrh - kap. 3.4):
 #    1000 a viac SYN paketov na sluzby chraneneho hosta za 1 s.
 #    - track by_dst (nie by_src): SYN flood moze mat podvrhnute/nahodne
 #      zdrojove adresy (hping3 --rand-source, DDoS), preto sa pocita na

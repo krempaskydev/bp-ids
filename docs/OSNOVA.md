@@ -80,7 +80,8 @@
 
 ## 2 Analýza existujúcich riešení
 
-### 2.1 Prehľad nástrojov (Snort, Suricata, Zeek, Wazuh/OSSEC)
+### 2.1 Charakteristika vybraných nástrojov
+- Vybrané nástroje: Snort, Suricata, Zeek, Wazuh/OSSEC
 - Účel a typ nástroja, spôsob detekcie, hlavné funkcie, výstupy, možnosti nasadenia a obmedzenia
 - Výslovné zaradenie podľa typu: Snort a Suricata sú signatúrne NIDS, Zeek je nástroj na monitorovanie a analýzu sieťovej prevádzky, Wazuh/OSSEC je HIDS so SIEM funkciami
 

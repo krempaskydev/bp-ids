@@ -92,8 +92,8 @@ bez FP — a zachytí aj scan spomalený pod prah pravidla 9000002.
 Limit: odstup > 12 s medzi paketmi prah 10/120 s opäť obíde (sekcia 9).
 
 **Pravidlá 9000004 a 9000005 — prahové pravidlá pre konkrétne útoky**
-(pripomienka vedúceho č. 6: vlastné pravidlá s prahmi pre SSH brute-force
-a SYN flood ako hlavný vlastný prínos). Sú súčasťou návrhu (kap. 3.4),
+(vlastný návrh: prahové pravidlá pre SSH brute-force a SYN flood ako
+hlavný vlastný prínos). Sú súčasťou návrhu (kap. 3.4),
 preto sú v **oboch profiloch rovnaké** a porovnanie pred/po meria len
 vplyv ladenia.
 - **9000004 SSH brute-force:** obsah SSH je šifrovaný, neúspešné prihlásenia
