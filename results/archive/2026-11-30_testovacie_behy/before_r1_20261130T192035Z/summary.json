@@ -1,0 +1,81 @@
+{
+  "run": "before_r1_20261130T192035Z",
+  "profile": "before",
+  "core_scenarios": 6,
+  "TP": 6,
+  "FN": 0,
+  "FP": 18,
+  "TN": 1,
+  "precision": 0.25,
+  "recall": 1.0,
+  "f1": 0.4,
+  "fpr": 0.9473684210526315,
+  "evasion": {
+    "portscan_low_and_slow": false,
+    "portscan_fragmented": true
+  },
+  "tp_alerts": 3565,
+  "fp_alerts": 135,
+  "alert_precision": 0.9635135135135136,
+  "fp_alerts_per_min": 18.925896935640267,
+  "benign_minutes": 7.13,
+  "unattributed_attacker_alerts": 2,
+  "other_alerts": 0,
+  "latency_s": {
+    "portscan": 0.12307,
+    "portscan_fast_control": 0.086516,
+    "portscan_low_and_slow": null,
+    "portscan_fragmented": 0.093887,
+    "dos_synflood": 0.029526,
+    "ssh_bruteforce": 0.319638,
+    "web_sqli": 0.168085,
+    "web_scan_nikto": 0.117598
+  },
+  "scenarios": {
+    "baseline_benign": {
+      "detected": "N/A",
+      "alerts": 57,
+      "type": "baseline"
+    },
+    "portscan": {
+      "detected": "ANO",
+      "alerts": 45,
+      "type": "core"
+    },
+    "portscan_fast_control": {
+      "detected": "ANO",
+      "alerts": 1,
+      "type": "core"
+    },
+    "portscan_low_and_slow": {
+      "detected": "NIE",
+      "alerts": 0,
+      "type": "evasion"
+    },
+    "portscan_fragmented": {
+      "detected": "ANO",
+      "alerts": 1,
+      "type": "evasion"
+    },
+    "dos_synflood": {
+      "detected": "ANO",
+      "alerts": 1445,
+      "type": "core"
+    },
+    "ssh_bruteforce": {
+      "detected": "ANO",
+      "alerts": 4,
+      "type": "core"
+    },
+    "web_sqli": {
+      "detected": "ANO",
+      "alerts": 1307,
+      "type": "core"
+    },
+    "web_scan_nikto": {
+      "detected": "ANO",
+      "alerts": 762,
+      "type": "core"
+    }
+  }
+}

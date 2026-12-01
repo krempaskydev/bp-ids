@@ -1,0 +1,115 @@
+{
+  "profile": "after",
+  "runs": 3,
+  "metrics": {
+    "TP": {
+      "text": "6.00 ± 0.00",
+      "mean": 6
+    },
+    "FN": {
+      "text": "0.00 ± 0.00",
+      "mean": 0
+    },
+    "FP": {
+      "text": "7.33 ± 0.58",
+      "mean": 7.333333333333333
+    },
+    "TN": {
+      "text": "11.67 ± 0.58",
+      "mean": 11.666666666666666
+    },
+    "precision": {
+      "text": "45.1 % ± 1.9",
+      "mean": 0.45054945054945056
+    },
+    "recall": {
+      "text": "100.0 % ± 0.0",
+      "mean": 1.0
+    },
+    "f1": {
+      "text": "62.1 % ± 1.8",
+      "mean": 0.6210526315789473
+    },
+    "fpr": {
+      "text": "38.6 % ± 3.0",
+      "mean": 0.38596491228070173
+    },
+    "alert_precision": {
+      "text": "98.7 % ± 0.2",
+      "mean": 0.9865147317825625
+    },
+    "fp_alerts": {
+      "text": "29.33 ± 3.06",
+      "mean": 29.333333333333332
+    },
+    "fp_alerts_per_min": {
+      "text": "2.62 ± 0.27",
+      "mean": 2.6156674531747046
+    }
+  },
+  "scenarios": {
+    "baseline_benign": {
+      "type": "baseline",
+      "detected": 0,
+      "runs": 3,
+      "latency": "N/A",
+      "alerts": "7.33 ± 0.58"
+    },
+    "portscan": {
+      "type": "core",
+      "detected": 3,
+      "runs": 3,
+      "latency": "0.10 ± 0.00",
+      "alerts": "48.33 ± 1.15"
+    },
+    "portscan_fast_control": {
+      "type": "core",
+      "detected": 3,
+      "runs": 3,
+      "latency": "0.09 ± 0.01",
+      "alerts": "1.00 ± 0.00"
+    },
+    "portscan_low_and_slow": {
+      "type": "evasion",
+      "detected": 3,
+      "runs": 3,
+      "latency": "39.11 ± 0.01",
+      "alerts": "1.00 ± 0.00"
+    },
+    "portscan_fragmented": {
+      "type": "evasion",
+      "detected": 3,
+      "runs": 3,
+      "latency": "0.10 ± 0.00",
+      "alerts": "2.00 ± 0.00"
+    },
+    "dos_synflood": {
+      "type": "core",
+      "detected": 3,
+      "runs": 3,
+      "latency": "0.03 ± 0.00",
+      "alerts": "1195.33 ± 53.38"
+    },
+    "ssh_bruteforce": {
+      "type": "core",
+      "detected": 3,
+      "runs": 3,
+      "latency": "0.31 ± 0.03",
+      "alerts": "3.00 ± 0.00"
+    },
+    "web_sqli": {
+      "type": "core",
+      "detected": 3,
+      "runs": 3,
+      "latency": "0.15 ± 0.01",
+      "alerts": "143.00 ± 0.00"
+    },
+    "web_scan_nikto": {
+      "type": "core",
+      "detected": 3,
+      "runs": 3,
+      "latency": "0.13 ± 0.01",
+      "alerts": "756.67 ± 2.08"
+    }
+  }
+}

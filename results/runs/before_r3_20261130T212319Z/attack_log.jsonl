@@ -1,0 +1,18 @@
+{"scenario":"baseline_benign","phase":"start","timestamp":"2026-11-30T21:23:34.645Z","attack_category":"none","src_ip":"172.28.0.20","dst_ip":"172.28.0.10,172.28.0.11","tool":"benign-traffic (client 172.28.0.30)","mitre":""}
+{"scenario":"baseline_benign","phase":"end","timestamp":"2026-11-30T21:26:34.648Z"}
+{"scenario":"portscan","phase":"start","timestamp":"2026-11-30T21:26:44.656Z","attack_category":"recon","src_ip":"172.28.0.20","dst_ip":"172.28.0.10","tool":"nmap","mitre":"TA0043/T1595, TA0007/T1046"}
+{"scenario":"portscan","phase":"end","timestamp":"2026-11-30T21:26:55.023Z"}
+{"scenario":"portscan_fast_control","phase":"start","timestamp":"2026-11-30T21:27:05.044Z","attack_category":"recon_control","src_ip":"172.28.0.20","dst_ip":"172.28.0.10","tool":"nmap","mitre":"TA0043/T1595, TA0007/T1046"}
+{"scenario":"portscan_fast_control","phase":"end","timestamp":"2026-11-30T21:27:05.164Z"}
+{"scenario":"portscan_low_and_slow","phase":"start","timestamp":"2026-11-30T21:29:15.176Z","attack_category":"recon_evasion","src_ip":"172.28.0.20","dst_ip":"172.28.0.10","tool":"nmap --scan-delay 3s","mitre":"TA0043/T1595, TA0007/T1046"}
+{"scenario":"portscan_low_and_slow","phase":"end","timestamp":"2026-11-30T21:30:39.340Z"}
+{"scenario":"portscan_fragmented","phase":"start","timestamp":"2026-11-30T21:32:49.362Z","attack_category":"recon_evasion","src_ip":"172.28.0.20","dst_ip":"172.28.0.10","tool":"nmap -f","mitre":"TA0043/T1595, TA0007/T1046"}
+{"scenario":"portscan_fragmented","phase":"end","timestamp":"2026-11-30T21:32:49.488Z"}
+{"scenario":"dos_synflood","phase":"start","timestamp":"2026-11-30T21:32:59.499Z","attack_category":"dos","src_ip":"172.28.0.20","dst_ip":"172.28.0.10","tool":"hping3","mitre":"TA0040/T1498 (T1499.001)"}
+{"scenario":"dos_synflood","phase":"end","timestamp":"2026-11-30T21:33:19.529Z"}
+{"scenario":"ssh_bruteforce","phase":"start","timestamp":"2026-11-30T21:33:29.549Z","attack_category":"credential_access","src_ip":"172.28.0.20","dst_ip":"172.28.0.10","tool":"hydra","mitre":"TA0006/T1110.001"}
+{"scenario":"ssh_bruteforce","phase":"end","timestamp":"2026-11-30T21:33:34.036Z"}
+{"scenario":"web_sqli","phase":"start","timestamp":"2026-11-30T21:33:44.340Z","attack_category":"web","src_ip":"172.28.0.20","dst_ip":"172.28.0.11","tool":"sqlmap","mitre":"TA0001/T1190"}
+{"scenario":"web_sqli","phase":"end","timestamp":"2026-11-30T21:33:55.656Z"}
+{"scenario":"web_scan_nikto","phase":"start","timestamp":"2026-11-30T21:34:05.666Z","attack_category":"recon","src_ip":"172.28.0.20","dst_ip":"172.28.0.11","tool":"nikto","mitre":"TA0043/T1595.002"}
+{"scenario":"web_scan_nikto","phase":"end","timestamp":"2026-11-30T21:34:08.138Z"}

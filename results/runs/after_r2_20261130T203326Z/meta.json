@@ -1,0 +1,10 @@
+{
+  "profile": "after",
+  "repetition": 2,
+  "benign_start": "2026-11-30T20:33:26.194Z",
+  "benign_end": "2026-11-30T20:44:37.909Z",
+  "suricata_version": "This is Suricata version 8.0.7 RELEASE",
+  "local_rules_md5": "4ddd3c93995c0aae886e3b8aa88e2ce4",
+  "et_rules_md5": "45e208b1f1e750f0180f792925b3efa6",
+  "threshold_config_md5": "25c690c378d4ae8163450b68456e68c8"
+}

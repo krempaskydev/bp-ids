@@ -104,11 +104,15 @@ vplyv ladenia.
 - **9000005 SYN flood:** `track by_dst` a zdroj `any`, aby zachytil aj
   flood s podvrhnutými zdrojovými adresami. Iba porty služieb, takže
   rýchly scan celého rozsahu portov (každý port 1×) ho nespustí. Prah
-  1000/s je rádovo nad bežnou prevádzkou aj nad nikto/sqlmap.
-- **Treba overiť v behu *pred*:** wordlist má len 10 hesiel a správne je
-  6. v poradí, takže hydra urobí málo pokusov. Ak 9000004 na
-  `ssh_bruteforce` nezaberie, znížiť prah alebo rozšíriť wordlist
-  (a zdôvodniť to v kap. 5.3).
+  1000/s je rádovo nad bežnou prevádzkou aj nad sqlmap.
+- **Overené meraním (6 behov, 2026-11-30):** 9000004 zabralo na
+  `ssh_bruteforce` vo všetkých behoch (wordlist s 10 heslami stačí),
+  9000005 na `dos_synflood` (~20× za 20 s flood). Ani jedno sa nespustilo
+  na benígnej prevádzke. Vedľajšie zásahy na útočníka (do diskusie 5.5):
+  9000004 sa 1× spustí aj pri `portscan` (nmap `-sV -A` otvorí viac
+  spojení na port 22) a 9000005 2–3× pri `nikto` (~6500 požiadaviek za
+  2 s prekročí 1000 SYN/s na port 80) – prahové pravidlá nerozlišujú
+  zámer útočníka, len intenzitu.
 
 Postup ladenia pre prácu: beh *pred* → v `results/runs/before_*/signatures.csv`
 pozri riadky `role=benign` → každú FP signatúru buď potlač (zdôvodni), alebo
@@ -151,7 +155,10 @@ bp-ids/
 │   ├── runs/<profil>_r<N>_<čas>/   # attack_log.jsonl, meta.json, metrics.csv,
 │   │                               # signatures.csv, summary.json
 │   ├── aggregate_before.md, aggregate_after.md, comparison.md
-│   └── archive/2026-09-23/         # historický beh (pôvodná metodika)
+│   └── archive/
+│       ├── 2026-09-23/                  # historický beh (pôvodná metodika)
+│       ├── 2026-11-30_after_neplatny/   # beh bez nezávislosti scenárov (vysvetlenie v README)
+│       └── 2026-11-30_testovacie_behy/  # overenie prostredia pred finálnym meraním
 └── docs/                        # osnova, príprava na obhajobu
 ```
 
@@ -180,7 +187,7 @@ Poznámka: `06_install_gh_and_login.sh` je len nastavenie GitHubu,
 ```bash
 cd ~/Documents/bp-ids
 ./scripts/09_set_profile.sh before
-./scripts/run_experiment.sh before 3     # ~3 × 9 min
+./scripts/run_experiment.sh before 3     # ~3 × 13 min
 ./scripts/09_set_profile.sh after
 ./scripts/run_experiment.sh after 3
 cat results/comparison.md                # tabuľka pred/po pre kap. 5.3
@@ -237,11 +244,51 @@ Podrobne v docstringu `scripts/evaluate.py`. V skratke:
 
 ## 9. Výsledky (kap. 5)
 
-### Nové behy
+### Finálne meranie 2026-11-30 (3 behy na profil)
 
-*Čakajú na spustenie* — po `run_experiment.sh` sa tabuľky vygenerujú do
-`results/aggregate_*.md` a `results/comparison.md`. Čísla do práce preberaj
-**len odtiaľ**, nikdy ručne z terminálu.
+Zdroj čísel: `results/comparison.md`, `results/aggregate_*.md` a jednotlivé
+behy v `results/runs/`. Čísla do práce preberaj **len odtiaľ**, nikdy ručne
+z terminálu. Hodnoty sú priemer ± smerodajná odchýlka z 3 behov.
+
+| Metrika | Pred ladením | Po ladení |
+|---|---|---|
+| TP / FN (základné scenáre, 6) | 6 / 0 | 6 / 0 |
+| FP / TN (benígne 10 s sloty, 19) | 17,00 ± 1,00 / 2,00 ± 1,00 | 7,33 ± 0,58 / 11,67 ± 0,58 |
+| Precision | 26,1 % ± 1,1 | 45,1 % ± 1,9 |
+| Recall | 100,0 % ± 0,0 | 100,0 % ± 0,0 |
+| F1-skóre | 41,4 % ± 1,4 | 62,1 % ± 1,8 |
+| FPR | 89,5 % ± 5,3 | 38,6 % ± 3,0 |
+| Precision na úrovni alertov | 91,5 % ± 0,7 | 98,7 % ± 0,2 |
+| FP alerty za minútu | 18,72 ± 0,82 | 2,62 ± 0,27 (−86 %) |
+| Low-and-slow scan (evázny) | 0/3 | 3/3 |
+| Fragmentovaný scan (evázny) | 3/3 | 3/3 |
+
+Latencia detekcie po ladení: SYN flood 0,03 s, portscan 0,10 s,
+kontrolný scan 0,09 s, fragmentovaný scan 0,10 s, nikto 0,13 s,
+SQLi 0,15 s, SSH brute-force 0,31 s, **low-and-slow 39,11 ± 0,01 s**
+(scan s odstupom 3 s potrebuje ~13 pokusov, kým trafí 10 nepoužívaných
+portov – pomalý útok sa dá zachytiť, ale s oneskorením).
+
+**Kritériá úspešnosti (sekcia 8):** všetky tri splnené – recall 100 % vo
+všetkých behoch, pokles FP alertov za minútu o 86 % (cieľ ≥ 80 %), evázne
+scenáre vyhodnotené zvlášť.
+
+**Kontrolný scan (6a) vs. low-and-slow (6):** rovnaké porty a prepínače,
+rozdiel len `--scan-delay 3s`. Pred ladením 6a detekovaný 3/3 a 6 nie
+(0/3) → evázia spôsobená časovým rozložením je preukázaná. Po ladení ho
+zachytí pravidlo 9000003.
+
+**Fragmentácia:** Suricata fragmenty skladá (defrag), scan je detekovaný
+v oboch profiloch – samotná fragmentácia proti modernému IDS nestačí.
+
+**Čo spôsobilo zlepšenie po ladení** (riadky `role=benign` v `signatures.csv`):
+pred ladením tvorili FP hlavne `HTTP Response excessive header repetition`
+z DVWA, pravidlo 9000002 s prahom 5 (29–43× za beh, FTP/SSH klienta) a
+ping. Po ladení sa **žiadne vlastné pravidlo nespustilo na benígnej
+prevádzke** v žiadnom behu. Zvyšné FP (súčet 3 behov): `SURICATA Applayer
+Protocol detection skipped` 66×, `ET SCAN Potential SSH Scan` 14×,
+anomálie TCP streamu 8× – kandidáti na ďalšie ladenie alebo na priznanie
+v kap. 5.3.
 
 ### Historický beh 2026-09-23 (pôvodná metodika, prepočítaný)
 
