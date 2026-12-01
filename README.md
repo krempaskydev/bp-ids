@@ -208,6 +208,25 @@ databáza narastie o ~5 GB za beh. Na prehliadanie alertov a screenshoty ho
 spusti zvlášť: `cd compose && docker compose up -d evebox`, potom
 http://127.0.0.1:5636.
 
+**Miesto na disku:** jeden beh pridá do `/var/log/suricata/eve.json`
+~2 GB (hlavne záznamy o tokoch zo SYN floodu), plné meranie 3 + 3 behov
+teda potrebuje **~12 GB voľného miesta**. Rotácia logov (`logrotate`,
+denne) súbor len premenuje, skomprimuje ho až pri ďalšej rotácii.
+Po meraní preto alerty zálohuj a log vyprázdni:
+
+```bash
+# 1) archív alertov (stačí pre evaluate.py --eve), uložený mimo repa
+mkdir -p ~/Documents/bp-ids-data
+grep -F '"event_type":"alert"' /var/log/suricata/eve.json \
+  | gzip > ~/Documents/bp-ids-data/eve_alerts_$(date +%F).json.gz
+# 2) vyprázdnenie logov (Suricata môže bežať ďalej)
+sudo truncate -s 0 /var/log/suricata/eve.json /var/log/suricata/fast.log
+```
+
+Opätovné vyhodnotenie behu z archívu:
+`zcat <archív> > /tmp/alerts.json && python3 scripts/evaluate.py --run results/runs/<id> --eve /tmp/alerts.json`
+(overené 2026-12-01: zhodné výsledky s pôvodnými súhrnmi).
+
 ## 7. Testovacie scenáre (kap. 3.5)
 
 | # | Scenár | Nástroj | MITRE ATT&CK | Typ |
